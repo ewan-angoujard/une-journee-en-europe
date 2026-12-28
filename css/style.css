@@ -116,3 +116,36 @@ svg .move { transition: transform .6s cubic-bezier(.3, 1.3, .5, 1), opacity .4s,
 }
 @media (max-width: 460px) { .sides { grid-template-columns: 1fr; gap: 14px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, svg .move { transition: none !important; } }
+
+/* Fiches du catalogue complet */
+.suite { background: #35246f; color: #fff; padding: 96px var(--pad); --sky: #35246f; --text: #fff; }
+.suite > p { max-width: 60ch; margin-bottom: 20px; }
+#suiteListe, #liste { margin: 28px 0; border-bottom: 2px solid #7b62e0; }
+.suite .actions { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.fiche { border-top: 2px solid #7b62e0; }
+.fiche summary { padding: 16px 40px 16px 0; cursor: pointer; list-style: none; position: relative; }
+.fiche summary::-webkit-details-marker { display: none; }
+.fiche summary::after { content: "+"; position: absolute; right: 8px; top: 12px; font: 400 1.6rem/1 var(--display); }
+.fiche[open] summary::after { content: "−"; }
+.fiche summary:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.fiche strong { display: block; max-width: 80ch; overflow-wrap: anywhere; }
+.fiche summary span { font-size: 1rem; color: #d9d3f3; }
+.fiche > div { max-width: 70ch; padding: 0 0 28px; overflow-wrap: anywhere; }
+.fiche h4 { margin: 18px 0 6px; }
+.fiche div p { margin-bottom: 10px; }
+.fiche ul { padding-left: 1.2em; margin-bottom: 10px; }
+.fiche li { margin-bottom: 6px; }
+.fiche .source { font-size: 1rem; margin-top: 14px; }
+.press:disabled { opacity: .6; cursor: wait; }
+
+/* Page « Toutes les lois » */
+.toutes { background: #35246f; color: #fff; --sky: #35246f; --text: #fff; padding: 40px var(--pad) 64px; }
+.toutes h1 { margin: 20px 0; max-width: 18ch; }
+.toutes header p, .toutes footer p { max-width: 64ch; }
+.toutes form { display: grid; grid-template-columns: 2fr 1.3fr 1fr auto; gap: 16px; align-items: end; margin: 40px 0 24px; }
+.toutes label { display: grid; gap: 6px; font-weight: 700; min-width: 0; }
+.toutes input[type="search"], .toutes select { width: 100%; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 10px; background: #fff; color: var(--ink); font-weight: 400; }
+.toutes .simple { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+.toutes .simple input { width: 22px; height: 22px; accent-color: var(--sun); }
+.toutes footer { margin-top: 56px; font-size: 1rem; color: #d9d3f3; }
+@media (max-width: 860px) { .toutes form { grid-template-columns: 1fr 1fr; } .toutes .mots, .toutes .simple { grid-column: 1 / -1; } }

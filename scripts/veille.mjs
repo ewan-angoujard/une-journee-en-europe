@@ -4,31 +4,14 @@
 import { existsSync, writeFileSync, renameSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { charger, racine } from './charger.mjs';
+import { demander } from './base.mjs';
 
-const BASE = 'https://publications.europa.eu/webapi/rdf/sparql';
 const NOUVEAUTES = 5;
 const { LOIS, changementsDepuis, aujourdhui, dateFr, lienCelex } = charger(
   ['donnees/lois.js', 'js/regles.js'], ['LOIS', 'changementsDepuis', 'aujourdhui', 'dateFr', 'lienCelex']);
 const jour = aujourdhui();
 const cible = fileURLToPath(new URL('donnees/veille.js', racine));
 const avant = existsSync(cible) ? charger(['donnees/veille.js'], ['VEILLE']).VEILLE.lois : {};
-
-async function demander(requete, essai = 1) {
-  try {
-    const r = await fetch(BASE, {
-      method: 'POST',
-      headers: { accept: 'application/sparql-results+json', 'content-type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ query: `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> ${requete}` }),
-      signal: AbortSignal.timeout(20000),
-    });
-    if (!r.ok) throw new Error(`réponse ${r.status} : ${(await r.text()).slice(0, 200)}`);
-    return (await r.json()).results.bindings.map(l => Object.fromEntries(Object.entries(l).map(([k, v]) => [k, v.value])));
-  } catch (e) {
-    if (essai >= 4) throw e;
-    await new Promise(ok => setTimeout(ok, essai * 2000));
-    return demander(requete, essai + 1);
-  }
-}
 
 const lois = `VALUES ?celex { ${LOIS.map(l => `"${l.celex}"^^xsd:string`).join(' ')} } ?loi cdm:resource_legal_id_celex ?celex .`;
 const depuis = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);

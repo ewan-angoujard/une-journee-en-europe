@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toutes les lois de l’Union européenne</title>
+<meta name="description" content="Cherche parmi tous les règlements, directives et décisions de l’Union européenne en vigueur, avec un résumé simple quand il existe.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&family=Dela+Gothic+One&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="toutes">
+<header>
+  <p><a href="index.html">Retour à ta journée</a></p>
+  <h1>Toutes les lois de l’Union</h1>
+  <p id="intro"></p>
+</header>
+<main>
+  <form id="filtres" role="search">
+    <label class="mots">Chercher un mot ou un numéro <input id="mots" type="search" placeholder="abeilles, RGPD, 2019/904" autocomplete="off"></label>
+    <label>Thème <select id="theme"><option value="">Tous les thèmes</option></select></label>
+    <label>Type <select id="type"><option value="">Tous les types</option></select></label>
+    <label class="simple"><input id="simple" type="checkbox"> Avec un résumé simple</label>
+  </form>
+  <p id="compte" aria-live="polite"></p>
+  <div id="liste"></div>
+  <button class="press" id="plus" hidden>Afficher plus de lois</button>
+</main>
+<footer>
+  <p>Cette liste contient les règlements, directives et décisions en vigueur, y compris les textes techniques. Elle ne contient ni les traités, ni les accords internationaux, ni les lois propres à chaque pays. Données : EUR-Lex, Office des publications de l’Union européenne. Ce site n’est pas un site officiel.</p>
+</footer>
+<script src="donnees/catalogue/index.js"></script>
+<script src="js/regles.js"></script>
+<script src="js/catalogue.js"></script>
+<script src="js/fiches.js"></script>
+<script src="js/recherche.js"></script>
+</body>
+</html>

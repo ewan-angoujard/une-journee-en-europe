@@ -1,5 +1,6 @@
 // Vérifie que le contenu est complet et cohérent avant publication. Usage : node scripts/verifier.mjs
 import { existsSync, readFileSync } from 'node:fs';
+import vm from 'node:vm';
 import { charger, racine } from './charger.mjs';
 
 const erreurs = [];
@@ -32,8 +33,20 @@ for (const l of LOIS) {
 exiger(estDate(VEILLE.verifieLe), 'donnees/veille.js : date de vérification incorrecte.');
 exiger(VEILLE.nouveautes.length && VEILLE.nouveautes.every(n => estDate(n.date) && n.titre && n.celex), 'donnees/veille.js : liste des nouveautés incorrecte.');
 
+// Le catalogue complet est entier et ses résumés sont tous présents.
+const { CATALOGUE, THEMES, paquet } = charger(['donnees/catalogue/index.js', 'js/catalogue.js'], ['CATALOGUE', 'THEMES', 'paquet']);
+const connues = new Map(), textes = {};
+const boite = vm.createContext({ ajouterLois: l => l.forEach(x => connues.set(x[0], x)), ajouterResumes: r => Object.assign(textes, r) });
+const lire = f => vm.runInContext(readFileSync(new URL(f, racine), 'utf8'), boite, { filename: f });
+for (const a of Object.keys(CATALOGUE.annees)) lire(`donnees/catalogue/${a}.js`);
+for (const p of new Set(CATALOGUE.resumes.map(r => paquet(r[0])))) lire(`donnees/resumes/${p}.js`);
+exiger(connues.size === CATALOGUE.total, `Catalogue : ${connues.size} lois dans les fichiers, ${CATALOGUE.total} annoncées.`);
+exiger([...connues.values()].every(l => estDate(l[1]) && l[2] && l[3] in THEMES), 'Catalogue : une loi n’a pas de date, de titre ou de thème valable.');
+exiger(CATALOGUE.resumes.every(r => r[1] && r[2] in THEMES && r[3].length && r[3].every(c => connues.has(c)) && textes[r[0]]?.blocs.length), 'Catalogue : un résumé est vide ou renvoie à une loi absente.');
+for (const l of LOIS) exiger(connues.has(l.celex), `Loi « ${l.id} » : ${l.celex} est absente du catalogue des lois en vigueur.`);
+
 // Tous les fichiers cités par les pages et la documentation existent.
-for (const page of ['index.html', '404.html', 'README.md', 'CONTRIBUTING.md', 'docs/AUTOMATISATION.md']) {
+for (const page of ['index.html', 'lois.html', '404.html', 'README.md', 'CONTRIBUTING.md', 'docs/AUTOMATISATION.md']) {
   const texte = readFileSync(new URL(page, racine), 'utf8');
   for (const [, a, b] of texte.matchAll(/(?:src|href)="([^"#]+)"|\]\(([^)#\s]+)\)/g)) {
     const lien = a || b;
@@ -42,4 +55,4 @@ for (const page of ['index.html', '404.html', 'README.md', 'CONTRIBUTING.md', 'd
 }
 
 if (erreurs.length) { console.error(`${erreurs.length} problème(s) :\n- ${erreurs.join('\n- ')}`); process.exit(1); }
-console.log(`Tout est bon : ${LOIS.length} lois complètes.`);
+console.log(`Tout est bon : ${LOIS.length} lois illustrées, ${CATALOGUE.total} au catalogue, ${CATALOGUE.resumes.length} résumés.`);

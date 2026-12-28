@@ -1,0 +1,14 @@
+/* FICHIER AUTOMATIQUE, réécrit par scripts/catalogue.mjs. Ne pas modifier à la main. */
+ajouterLois([
+["31963D0003","1962-12-18","63/3/Euratom: Décision du Conseil du 18 décembre 1962 portant détermination de l'autorité investie du pouvoir de nomination pour la commission de contrôle","01"],
+["31963D0023","1963-12-11","CECA Haute Autorité: Décision n° 23-63, du 11 décembre 1963, faisant obligation aux entreprises sidérurgiques de la Communauté de notifier à la Haute Autorité les transactions pour lesquelles elles alignent leurs offres sur les conditions faites par des entreprises extérieures à la Communauté","13"],
+["31963D0032","1962-12-18","63/32/CEE: Décision du Conseil du 18 décembre 1962 portant détermination de l'autorité investie du pouvoir de nomination pour la commission de contrôle","01"],
+["31963D0266","1963-04-02","63/266/CEE: Décision du Conseil du 2 avril 1963 portant établissement des principes généraux pour la mise en oeuvre d'une politique commune de formation professionnelle","05"],
+["31963D0491","1963-07-10","63/46/Euratom: 63/491/CEE: Décision du 10 juillet 1963 portant désignation de l'institution chargée d'assurer le service des prestations prévues au régime de pensions","01"],
+["31963D0588","1963-09-26","Décision de la Commission, du 26 septembre 1963, portant octroi du concours du Fonds social européen au bénéfice de la République fédérale d'Allemagne pour des opérations de réinstallation",""],
+["31963L0474","1963-07-30","Directive 63/474/CEE du Conseil, du 30 juillet 1963, pour la libération des transferts afférents aux transactions invisibles non liées à la circulation des marchandises, des services, des capitaux et des personnes","06"],
+["31963R0002","1963-02-26","Règlement n° 2/63/Euratom du Conseil, du 26 février 1963 modifiant les articles 108 et 109 du statut des fonctionnaires de la Communauté économique européenne et de la Communauté européenne de l énergie atomique","01"],
+["31963R0007","1963-12-03","Règlement n° 7/63/Euratom du Conseil, du 3 décembre 1963, relatif au règlement du Comité d'arbitrage prévu à l'article 18 du traité instituant la Communauté européenne de l'énergie atomique","12"],
+["31963R0018","1963-02-26","Règlement n° 18/63/CEE du Conseil, du 26 février 1963, modifiant les articles 108 et 109 du statut des fonctionnaires de la C.E.E. et de la C.E.E.A.","01"],
+["31963R0100","1963-07-10","Règlement n° 100/63/CEE, n 5/63/Euratom, du 10 juillet 1963, fixant les modalités relatives à la liquidation des pensions des fonctionnaires visés à l'article 83 paragraphe 3 du statut, ainsi que la répartition des charges résultant de la liquidation de ces pensions entre le fonds des pensions de la Communauté européenne du charbon et de l'acier et les budgets de la Communauté économique européenne et de la Communauté européenne de l'énergie atomique","01"]
+]);

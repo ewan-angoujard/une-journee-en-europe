@@ -1,0 +1,18 @@
+/* FICHIER AUTOMATIQUE, réécrit par scripts/catalogue.mjs. Ne pas modifier à la main. */
+ajouterLois([
+["31964D0014","1964-07-08","CECA Haute Autorité: Décision n° 14-64, du 8 juillet 1964, relative aux documents commerciaux et comptables à soumettre par les entreprises aux agents ou mandataires de la Haute Autorité chargés de missions de vérification ou de contrôle en matière de prix","12"],
+["31964D0233","1964-03-11","64/233/CEE: Décision de la Commission, du 11 mars 1964, relative à une demande d'attestation négative présentée conformément à l'article 2 du règlement nº 17 du Conseil (IV/A-00061 - Grosfillex-Fillistorf) (Le texte en langue française est le seul faisant foi)","08"],
+["31964D0300","1964-05-08","64/300/CEE: Décision du Conseil, du 8 mai 1964, concernant la collaboration entre les banques centrales des États membres de la Communauté économique européenne","10"],
+["31964D0301","1964-05-08","64/301/CEE: Décision du Conseil, du 8 mai 1964, relative à la collaboration entre les États membres en matière de relations monétaires internationales","10"],
+["31964D0344","1964-06-01","64/344/CEE: Décision de la Commission, du 1er juin 1964, relative à la demande d'attestation négative présentée conformément à l'article 2 du règlement nº 17 du Conseil (IV-A/12.868) (Le texte en langue française est le seul faisant foi)","08"],
+["31964D0350","1964-02-25","64/350/CEE: Décision du Conseil, du 25 février 1964, concernant l'application aux départements français d'outre-mer de certaines dispositions du traité relatives au droit d'établissement et aux paiements","01"],
+["31964D0390","1964-06-22","64/390/CEE: Décision du Conseil, du 22 juin 1964, portant modification du statut du comité des transports","07"],
+["31964D0502","1964-07-30","64/502/CEE: Décision de la Commission, du 30 juillet 1964, relative à une demande d'attestation négative présentée conformément à l'article 2 du règlement nº 17 du Conseil (IV/A-00095) (Le texte en langue française est le seul faisant foi)","08"],
+["31964D0566","1964-09-23","64/566/CEE: Décision de la Commission, du 23 septembre 1964, relative à une procédure au titre de l'article 85 du traité (IV-A/00004-03344 «Grundig-Consten») (Les textes en langues française et allemande sont les seuls faisant foi)","08"],
+["31964D0599","1964-10-22","64/599/CEE: Décision de la Commission, du 22 octobre 1964, relative à une demande d'attestation négative présentée conformément à l'article 2 du règlement n° 17 du Conseil (IV/A-00071-DECA) (Le texte en langue néerlandaise est le seul faisant foi)","08"],
+["31964D0732","1963-12-23","64/732/CEE: Décision du Conseil, du 23 décembre 1963, portant conclusion de l'accord créant une association entre la Communauté économique européenne et la Turquie","02"],
+["31964L0475","1964-07-30","Directive 64/475/CEE du Conseil du 30 juillet 1964 tendant à organiser des enquêtes annuelles coordonnées sur les investissements dans l'industrie","13"],
+["31964R0005","1964-11-10","Règlement n° 182/64/CEE, 5/64/Euratom des Conseils, du 10 novembre 1964, portant modification du statut des fonctionnaires de la CEE et de la CEEA","01"],
+["31964R0059","1964-06-03","Règlement n° 59/64/CEE du Conseil, du 3 juin 1964, relatif à la détermination de la quantité de céréales fourragères nécessaire pour la production d'un kilogramme d'oeufs en coquille de volaille de basse-cour destinés à la consommation et pour la production d'un kilogramme d'oeufs à couver de volaille de basse-cour","03"],
+["31964R0182","1964-11-10","Règlement n° 182/64/CEE, 5/64/Euratom des Conseils, du 10 novembre 1964, portant modification du statut des fonctionnaires de la C.E.E. et de la C.E.E.A.","01"]
+]);

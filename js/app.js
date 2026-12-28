@@ -63,7 +63,7 @@ function sync() {
 }
 sync();
 const vues = tirage.connues.length;
-$('#progress').textContent = vues < LOIS.length ? `Tu as reçu ${vues} lois sur ${LOIS.length}. Reviens demain pour en découvrir d’autres.` : `Tu as reçu les ${LOIS.length} lois du site. Elles repassent maintenant dans un nouvel ordre.`;
+$('#progress').textContent = vues < LOIS.length ? `Tu as reçu ${vues} lois illustrées sur ${LOIS.length}. Reviens demain pour en découvrir d’autres.` : `Tu as reçu les ${LOIS.length} lois illustrées. Elles repassent maintenant dans un nouvel ordre.`;
 
 $('#copy').onclick = async e => {
   const lines = Object.entries(KINDS).map(([k, [t]]) => [t, TOUTES.filter(s => votes[s.id] === k).map(s => s.name)]).filter(([, l]) => l.length).map(([t, l]) => `${t} : ${l.join(', ')}`);

@@ -1,0 +1,13 @@
+/* FICHIER AUTOMATIQUE, réécrit par scripts/catalogue.mjs. Ne pas modifier à la main. */
+ajouterLois([
+["31966D0033","1965-12-21","Décision 66/33/CEE de la Commission, du 21 décembre 1965, relative au recours de la République fédérale d'Allemagne à l'article 115 alinéa 1 du Traité pour exclure du traitement communautaire les \"oxydes d'antimoine\" de la position Ex 28.28 M du Tarif douanier commun, originaires de pays tiers et mis en libre pratique dans les autres États membres","11"],
+["31966D0556","1966-09-23","66/556/CEE: Décision de la Commission, du 23 septembre 1966, relative au régime d'aide institué par le gouvernement de la République française et concernant l'acquisition de matériel volant (Le texte en langue française est le seul faisant foi)","08"],
+["31966D0677","1966-11-24","66/677/CEE: Décision du Conseil, du 24 novembre 1966, relative à l'aide de la Communauté aux populations sinistrées d'Italie","14"],
+["31966D0740","1966-12-22","66/740/CEE: Décision du Conseil, du 22 décembre 1966, concernant l'octroi d'un concours communautaire à la République italienne pour lui permettre d'accorder certaines aides aux travailleurs des mines de soufre frappés par le licenciement et un certain nombre de bourses à leurs enfants","05"],
+["31966L0401","1966-06-14","Directive 66/401/CEE du Conseil, du 14 juin 1966, concernant la commercialisation des semences de plantes fourragères","03","4354824"],
+["31966L0402","1966-06-14","Directive 66/402/CEE du Conseil, du 14 juin 1966, concernant la commercialisation des semences de céréales","03","4354824"],
+["31966L0683","1966-11-07","Directive 66/683/CEE de la Commission, du 7 novembre 1966, portant élimination de toute différence de traitement entre les produits nationaux et les produits qui, en vertu des articles 9 et 10 du traité, doivent être admis à la libre circulation, en ce qui concerne les dispositions législatives, réglementaires et administratives qui interdisent l'utilisation desdits produits importés et qui imposent l'utilisation de produits nationaux ou qui subordonnent un bénéfice à cette utilisation","02"],
+["31966R0010","1966-11-24","Règlement n° 10/66/Euratom du Conseil, du 24 novembre 1966, portant modification de l'article 95 du statut des fonctionnaires de la Communauté européenne de l'énergie atomique","01"],
+["31966R0183","1966-11-18","Règlement n° 183/66/CEE de la Commission, du 18 novembre 1966, relatif à la non-fixation du montant supplémentaire pour les oeufs sud-africains","03"],
+["31966R0198","1966-11-24","Règlement n° 10/66/Euratom, 198/66/CEE des Conseils, du 24 novembre 1966, portant modification de l' article 95 du statut des fonctionnaires de la Communauté économique européenne et de la Communauté européenne de l' énergie atomique","01"]
+]);
