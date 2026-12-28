@@ -9,29 +9,24 @@ const VEILLE = {
       "titre": "Règlement (UE) 2026/2825 du Parlement européen et du Conseil du 16 décembre 2026 modifiant le règlement (UE) 2024/1787 concernant la réduction des émissions de méthane dans le secteur de l’énergie en ce qui concerne le report de certaines obligations (Texte présentant de l'intérêt pour l'EEE)"
     },
     {
+      "celex": "32026L2824",
+      "date": "2026-12-16",
+      "titre": "Directive (UE) 2026/2824 du Parlement européen et du Conseil du 16 décembre 2026 modifiant les directives 2014/65/UE et (UE) 2022/2557 en ce qui concerne l’extension aux petites entreprises à moyenne capitalisation de certaines mesures d’atténuation disponibles pour les petites et moyennes entreprises à des fins de simplification (Texte présentant de l'intérêt pour l'EEE)"
+    },
+    {
       "celex": "32026R2704",
       "date": "2026-11-25",
       "titre": "Règlement (UE) 2026/2704 du Parlement européen et du Conseil du 25 novembre 2026 modifiant les règlements (CE) n° 261/2004, (CE) n° 1107/2006, (UE) n° 1177/2010, (UE) n° 181/2011 et (UE) 2021/782 en ce qui concerne le contrôle de l’application des droits des passagers dans l’Union (Texte présentant de l'intérêt pour l'EEE)"
     },
     {
-      "celex": "32026R2669",
+      "celex": "32026R2699",
       "date": "2026-11-25",
-      "titre": "Règlement (UE) 2026/2669 du Parlement européen et du Conseil du 25 novembre 2026 modifiant le règlement (UE) n° 472/2013 relatif au renforcement de la surveillance économique et budgétaire des États membres de la zone euro connaissant ou risquant de connaître de sérieuses difficultés du point de vue de leur stabilité financière"
+      "titre": "Règlement (UE) 2026/2699 du Parlement européen et du Conseil du 25 novembre 2026 relatif à la compétence, la loi applicable, la reconnaissance et l’exécution des mesures et la coopération en matière de protection des adultes"
     },
     {
-      "celex": "32026R2668",
+      "celex": "32026R2697",
       "date": "2026-11-25",
-      "titre": "Règlement (UE) 2026/2668 du Parlement européen et du Conseil du 25 novembre 2026 modifiant les règlements (UE) n° 1173/2011 et (UE) n° 473/2013 en ce qui concerne leur alignement sur le cadre de gouvernance économique de l’Union et la poursuite de la simplification dudit cadre"
-    },
-    {
-      "celex": "32026R2648",
-      "date": "2026-11-25",
-      "titre": "Règlement (UE) 2026/2648 du Parlement européen et du Conseil du 25 novembre 2026 établissant des procédures de l’Union pour l’autorisation et la surveillance des médicaments à usage humain et établissant des règles régissant l’Agence européenne des médicaments, modifiant les règlements (CE) n° 1394/2007 et (UE) n° 536/2014 et abrogeant les règlements (CE) n° 141/2000, (CE) n° 726/2004 et (CE) n° 1901/2006 (Texte présentant de l'intérêt pour l'EEE)"
-    },
-    {
-      "celex": "32026L2649",
-      "date": "2026-11-25",
-      "titre": "Directive (UE) 2026/2649 du Parlement européen et du Conseil du 25 novembre 2026 instituant le code de l’Union relatif aux médicaments à usage humain et abrogeant les directives 2001/83/CE et 2009/35/CE (Texte présentant de l'intérêt pour l'EEE)"
+      "titre": "Règlement (UE) 2026/2697 du Parlement européen et du Conseil du 25 novembre 2026 concernant une interface publique, connectée au système d’information du marché intérieur, pour la déclaration de détachement des travailleurs et modifiant le règlement (UE) n° 1024/2012"
     }
   ],
   "lois": {
