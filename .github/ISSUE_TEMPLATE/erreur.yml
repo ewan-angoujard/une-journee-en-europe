@@ -1,0 +1,22 @@
+name: Signaler une erreur
+description: Une information fausse, dépassée, ou quelque chose qui ne marche pas.
+title: "Erreur : "
+body:
+  - type: input
+    id: ou
+    attributes:
+      label: Où est le problème ?
+      placeholder: Par exemple, l’étape « L’avion en retard »
+    validations:
+      required: true
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Qu’est-ce qui ne va pas ?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Une source officielle, si tu en as une
+      placeholder: https://eur-lex.europa.eu/…

@@ -1,0 +1,18 @@
+# À chaque modification : contrôle le contenu et les calculs.
+name: Vérification
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/verifier.mjs
+      - run: node --test

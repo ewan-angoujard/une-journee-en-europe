@@ -1,0 +1,49 @@
+# Chaque lundi : vérifie les lois, met le site à jour et ouvre une alerte si un texte doit être relu.
+name: Veille des lois
+on:
+  schedule:
+    - cron: '17 5 * * 1' # lundi, 5 h 17 UTC
+  workflow_dispatch: # bouton « Run workflow » pour la lancer à la main
+
+permissions:
+  contents: write # enregistrer donnees/veille.js
+  issues: write # ouvrir les alertes
+  pages: write # republier le site
+
+concurrency:
+  group: veille
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Interroger la base officielle de l’UE
+        run: node scripts/veille.mjs "$RUNNER_TEMP/alertes.json"
+      - name: Vérifier le résultat
+        run: |
+          node scripts/verifier.mjs
+          node --test
+      - name: Enregistrer et republier
+        run: |
+          if git diff --quiet -- donnees/veille.js; then echo "Rien de nouveau."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add donnees/veille.js
+          git commit -m "Veille automatique du $(date +%F)"
+          git pull --rebase
+          git push
+          # Un envoi fait par un robot ne republie pas le site tout seul : on le demande.
+          gh api -X POST "repos/$GH_REPO/pages/builds"
+      - name: Ouvrir les alertes
+        run: |
+          gh issue list --state all --limit 1000 --json title --jq '.[].title' > "$RUNNER_TEMP/deja.txt"
+          jq -c '.[]' "$RUNNER_TEMP/alertes.json" | while read -r alerte; do
+            titre=$(jq -r .titre <<< "$alerte")
+            if grep -Fxq -- "$titre" "$RUNNER_TEMP/deja.txt"; then continue; fi
+            jq -r .texte <<< "$alerte" | gh issue create --title "$titre" --body-file -
+          done
