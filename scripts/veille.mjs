@@ -29,6 +29,11 @@ const [etats, versions, changements, recents] = await Promise.all([
 const parDate = (a, b) => a.date.localeCompare(b.date) || a.celex.localeCompare(b.celex);
 // Date à laquelle la veille a remarqué ce changement pour la première fois.
 const dejaVu = (l, celex) => avant[l.id]?.celex === l.celex && avant[l.id].modifiePar.find(m => m.celex === celex)?.vu || jour;
+// La base a plusieurs copies, dont certaines en retard : on garde ce qui était déjà connu, pour éviter les fausses alertes.
+const completer = (l, champ, liste) => {
+  const connus = avant[l.id]?.celex === l.celex ? avant[l.id][champ] : [];
+  return [...liste, ...connus.filter(a => !liste.some(n => n.celex === a.celex))].sort(parDate);
+};
 const suivi = {};
 for (const l of LOIS) {
   const etat = etats.filter(e => e.celex === l.celex);
@@ -39,9 +44,9 @@ for (const l of LOIS) {
     celex: l.celex,
     enVigueur: etat.some(e => ['1', 'true'].includes(e.vigueur)),
     fin: fin && !fin.startsWith('9999') ? fin : null,
-    versions: versions.filter(v => v.celex === l.celex)
-      .map(v => ({ date: v.version.slice(-8).replace(/(....)(..)(..)/, '$1-$2-$3'), celex: v.version })).sort(parDate),
-    modifiePar: changements.filter(c => c.celex === l.celex).map(c => ({ date: c.date, celex: c.par, vu: dejaVu(l, c.par) })).sort(parDate),
+    versions: completer(l, 'versions', versions.filter(v => v.celex === l.celex)
+      .map(v => ({ date: v.version.slice(-8).replace(/(....)(..)(..)/, '$1-$2-$3'), celex: v.version }))),
+    modifiePar: completer(l, 'modifiePar', changements.filter(c => c.celex === l.celex).map(c => ({ date: c.date, celex: c.par, vu: dejaVu(l, c.par) }))),
   };
 }
 
