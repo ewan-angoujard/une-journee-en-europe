@@ -6,11 +6,14 @@ const erreurs = [];
 const exiger = (ok, message) => { if (!ok) erreurs.push(message); };
 const estDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d));
 
-const { LOIS, VEILLE, ART, JEUX } = charger(
-  ['donnees/lois.js', 'donnees/veille.js', 'js/regles.js', 'js/dessins.js', 'js/jeux.js'], ['LOIS', 'VEILLE', 'ART', 'JEUX']);
+const { LOIS, VEILLE, ART, JEUX, moments } = charger(
+  ['donnees/lois.js', 'donnees/veille.js', 'js/regles.js', 'js/tirage.js', 'js/dessins.js', 'js/jeux.js'], ['LOIS', 'VEILLE', 'ART', 'JEUX', 'moments']);
 
 exiger(new Set(LOIS.map(l => l.id)).size === LOIS.length, 'Deux lois ont le même « id ».');
+exiger(moments(LOIS).length === 9, 'La journée doit garder exactement neuf moments (champ « at »).');
+for (const at of moments(LOIS)) exiger(LOIS.filter(l => l.at === at).length > 1, `Il faut au moins deux lois à ${at}, sinon la même revient chaque jour.`);
 for (const l of LOIS) {
+  exiger(/^\d{1,2} h \d{2}$/.test(l.at), `Loi « ${l.id} » : l’heure doit s’écrire « 7 h 00 ».`);
   const ou = `Loi « ${l.id || l.name || '?'} »`;
   for (const champ of ['id', 'at', 'name', 'art', 'sky', 'title', 'text', 'pro', 'con', 'law', 'celex', 'relu', 'url'])
     exiger(typeof l[champ] === 'string' && l[champ].trim(), `${ou} : le champ « ${champ} » manque.`);

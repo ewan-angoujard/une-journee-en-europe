@@ -1,6 +1,6 @@
 # Une journée en Europe
 
-**Neuf lois européennes que tu touches chaque jour, à essayer du réveil au coucher.**
+**Chaque jour, neuf lois européennes tirées pour toi, à essayer du réveil au coucher.**
 
 ### [Ouvrir le site](https://ewan-angoujard.github.io/une-journee-en-europe/)
 
@@ -17,12 +17,23 @@ Tu suis une journée ordinaire, de 7 h à 23 h. À chaque étape, un objet cache
 2. Tu lis un argument **pour** et un argument **contre**.
 3. Tu **choisis** : garder, changer ou supprimer.
 
-À la fin, tes choix sont rangés sur trois étagères. Ils restent dans ton navigateur et ne sont envoyés nulle part.
+À la fin, tes choix sont rangés sur trois étagères. Ils s’ajoutent jour après jour, restent dans ton navigateur et ne sont envoyés nulle part.
+
+## Un tirage différent pour chacun
+
+Le site contient 36 lois. Chaque visiteur en reçoit neuf par jour, une par moment de la journée, selon un tirage au hasard qui lui est propre.
+
+- Le tirage reste le même toute la journée et change le lendemain.
+- Aucune loi ne revient avant que toutes soient passées, soit quatre jours de visite.
+- Un jour sans visite ne fait rien perdre.
+
+Il n’y a ni compte ni serveur : le tirage est gardé dans le navigateur. Un autre appareil, ou une navigation privée, a donc son propre tirage. Deux personnes peuvent avoir quelques lois en commun le même jour, mais presque jamais les neuf.
 
 ## Ce qui se met à jour tout seul
 
 | Quoi | Quand |
 | --- | --- |
+| Tes neuf lois | Chaque jour |
 | La liste des dernières lois votées | Chaque lundi |
 | L’état de chaque loi : en vigueur, modifiée ou abrogée | Chaque lundi |
 | Le lien vers la bonne version du texte officiel | Le jour où elle s’applique |
@@ -55,6 +66,7 @@ node scripts/veille.mjs     # mettre à jour les données officielles
 | [js/dessins.js](js/dessins.js) | Les illustrations |
 | [js/jeux.js](js/jeux.js) | Ce qu’on peut manipuler à chaque étape |
 | [js/regles.js](js/regles.js) | Les calculs : dates, indemnités, état des lois |
+| [js/tirage.js](js/tirage.js) | Le tirage quotidien de chaque visiteur |
 | [js/app.js](js/app.js) | L’assemblage de la page |
 | [scripts/](scripts/) | La veille et les contrôles |
 | [tests/](tests/) | Les tests des calculs |

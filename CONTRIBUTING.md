@@ -11,7 +11,7 @@ Garde les guillemets simples `'` autour des textes et utilise l’apostrophe cou
 | Champ | Contenu |
 | --- | --- |
 | `id` | Un mot en minuscules, sans accent. Il relie la loi à son jeu |
-| `at`, `name` | L’heure et le nom court |
+| `at`, `name` | Le moment de la journée et le nom court. `at` doit être l’un des neuf moments déjà utilisés |
 | `art`, `sky`, `text1` | Le dessin, la couleur du fond et, sur fond sombre, celle du texte |
 | `title`, `text` | Le titre et l’explication |
 | `pro`, `con` | Un argument pour et un argument contre, de longueur proche |
@@ -29,11 +29,11 @@ Garde les guillemets simples `'` autour des textes et utilise l’apostrophe cou
 
 ## Ajouter une loi
 
-1. Ajoute-la à la bonne heure dans `donnees/lois.js`.
+1. Ajoute-la dans `donnees/lois.js`, à l’un des neuf moments existants. Elle entrera toute seule dans le tirage des visiteurs.
 2. Dessine son objet dans [js/dessins.js](js/dessins.js).
-3. Crée son jeu dans [js/jeux.js](js/jeux.js), avec le même `id`. Le plus simple est `press`, un bouton à deux états.
+3. Crée son jeu dans [js/jeux.js](js/jeux.js), avec le même `id`. Trois modèles sont prêts : `press` (un bouton), `pick` (plusieurs choix) et `glisser` (un curseur).
 4. Lance `node scripts/veille.mjs`, puis `node scripts/verifier.mjs`.
-5. Corrige le mot « neuf » dans `index.html` et `README.md`.
+5. Corrige le nombre total de lois dans `README.md`.
 
 ## Trois règles
 

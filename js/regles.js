@@ -41,3 +41,6 @@ function resumeTitre(titre) {
   const m = net.match(/^(.+?\d+\/\d+) du Parlement européen et du Conseil du .+? \d{4},? (.+)$/);
   return m ? { nom: m[1], objet: m[2][0].toUpperCase() + m[2].slice(1) } : { nom: 'Lire le texte', objet: net };
 }
+
+/* Part du billet rendue pour un train en retard, en % (règlement 2021/782, article 19). */
+const indemniteTrain = minutes => minutes >= 120 ? 50 : minutes >= 60 ? 25 : 0;

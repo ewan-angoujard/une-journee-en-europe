@@ -2,16 +2,27 @@
 const icon = s => { const d = document.createElement('div'); d.innerHTML = svg(ART[s.art]); if (s.art === 'night') rest(d, 22); return d.innerHTML; };
 
 /* ---------- les lois du jour : le bon texte et la bonne version, selon la date ---------- */
-const DAY = LOIS.map(l => {
-  const jour = loiDuJour(l, aujourdhui()), suivi = VEILLE.lois[l.id];
-  return { ...jour, url: suivi ? lienTexte(suivi, aujourdhui()) : jour.url, etat: etatLoi(jour, suivi, aujourdhui()) };
+const DATE = aujourdhui();
+const TOUTES = LOIS.map(l => {
+  const jour = loiDuJour(l, DATE), suivi = VEILLE.lois[l.id];
+  return { ...jour, url: suivi ? lienTexte(suivi, DATE) : jour.url, etat: etatLoi(jour, suivi, DATE) };
 });
+
+/* Le tirage du visiteur est gardé dans son navigateur : il reste le même toute la journée. */
+let tirage;
+try { tirage = JSON.parse(localStorage.getItem('journee-tirage')); } catch {}
+tirage = tirer(LOIS, tirage, DATE);
+try { localStorage.setItem('journee-tirage', JSON.stringify(tirage)); } catch {}
+const DAY = tirage.lois.map(id => TOUTES.find(l => l.id === id));
+
+/* Une page laissée ouverte passe au nouveau tirage quand on y revient le lendemain. */
+document.addEventListener('visibilitychange', () => { if (!document.hidden && aujourdhui() !== DATE) location.reload(); });
 
 /* ---------- choix ---------- */
 const KINDS = { garder: ['Je garde', '#6fdc9f'], changer: ['Je change', '#ffc83d'], supprimer: ['Je supprime', '#ff7a59'] };
 let votes = {};
 try { votes = JSON.parse(localStorage.getItem('journee-votes')) || {}; } catch {}
-for (const k in votes) if (!KINDS[votes[k]] || !DAY.some(s => s.id === k)) delete votes[k];
+for (const k in votes) if (!KINDS[votes[k]] || !LOIS.some(s => s.id === k)) delete votes[k];
 
 const PAS = 100 / (DAY.length + 1); // écart entre deux heures dans la barre du haut
 $('#parade').style.setProperty('--n', DAY.length);
@@ -40,20 +51,23 @@ DAY.forEach((s, i) => {
 
 function sync() {
   for (const s of DAY) for (const b of document.querySelectorAll(`#${s.id} .vote button`)) b.setAttribute('aria-pressed', votes[s.id] === b.dataset.k);
-  const n = Object.keys(votes).length, kept = Object.values(votes).filter(v => v === 'garder').length;
+  const faits = DAY.filter(s => votes[s.id]), n = faits.length, kept = faits.filter(s => votes[s.id] === 'garder').length;
   $('#endTitle').textContent = !n ? 'Ta journée t’attend' : n < DAY.length ? `Encore ${DAY.length - n} loi${DAY.length - n > 1 ? 's' : ''} à trancher` : kept === DAY.length ? 'Tu gardes toute ta journée' : kept === 0 ? 'Tu ne gardes rien tel quel' : `Tu gardes ${kept} loi${kept > 1 ? 's' : ''} sur ${DAY.length}`;
-  $('#endText').textContent = n ? 'Voici l’Europe que tu as choisie, objet par objet.' : 'Remonte la page et décide du sort de chaque loi. Tes choix se rangeront ici.';
-  $('#copy').hidden = !n;
+  const choix = Object.keys(votes).length;
+  $('#endText').textContent = choix ? 'Voici l’Europe que tu as choisie, objet par objet. Elle grandit à chaque visite.' : 'Remonte la page et décide du sort de chaque loi. Tes choix se rangeront ici.';
+  $('#copy').hidden = !choix;
   $('#shelves').innerHTML = Object.entries(KINDS).map(([k, [t, c]]) => {
-    const mine = DAY.filter(s => votes[s.id] === k);
-    return `<section class="shelf" style="--c:${c}"><div>${mine.map(s => `<a href="#${s.id}" aria-label="${s.name}" title="${s.name}">${icon(s)}</a>`).join('')}</div><h3>${t} (${mine.length})</h3></section>`;
+    const mine = TOUTES.filter(s => votes[s.id] === k);
+    return `<section class="shelf" style="--c:${c}"><div>${mine.map(s => `<a href="${DAY.includes(s) ? '#' + s.id : s.url}" aria-label="${s.name}" title="${s.name}">${icon(s)}</a>`).join('')}</div><h3>${t} (${mine.length})</h3></section>`;
   }).join('');
 }
 sync();
+const vues = tirage.connues.length;
+$('#progress').textContent = vues < LOIS.length ? `Tu as reçu ${vues} lois sur ${LOIS.length}. Reviens demain pour en découvrir d’autres.` : `Tu as reçu les ${LOIS.length} lois du site. Elles repassent maintenant dans un nouvel ordre.`;
 
 $('#copy').onclick = async e => {
-  const lines = Object.entries(KINDS).map(([k, [t]]) => [t, DAY.filter(s => votes[s.id] === k).map(s => s.name)]).filter(([, l]) => l.length).map(([t, l]) => `${t} : ${l.join(', ')}`);
-  try { await navigator.clipboard.writeText('Ma journée en Europe\n' + lines.join('\n')); e.target.textContent = 'Résultat copié'; }
+  const lines = Object.entries(KINDS).map(([k, [t]]) => [t, TOUTES.filter(s => votes[s.id] === k).map(s => s.name)]).filter(([, l]) => l.length).map(([t, l]) => `${t} : ${l.join(', ')}`);
+  try { await navigator.clipboard.writeText('Mes choix pour l’Europe\n' + lines.join('\n')); e.target.textContent = 'Résultat copié'; }
   catch { e.target.textContent = 'Copie bloquée par le navigateur'; }
   setTimeout(() => e.target.textContent = 'Copier mon résultat', 2500);
 };

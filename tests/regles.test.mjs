@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { charger } from '../scripts/charger.mjs';
 
 const r = charger(['donnees/lois.js', 'js/regles.js'],
-  ['LOIS', 'loiDuJour', 'lienTexte', 'etatLoi', 'indemniteVol', 'resumeTitre', 'dateFr']);
+  ['LOIS', 'loiDuJour', 'lienTexte', 'etatLoi', 'indemniteVol', 'indemniteTrain', 'resumeTitre', 'dateFr']);
 const suivi = (plus = {}) => ({ celex: '32004R0261', enVigueur: true, fin: null, modifiePar: [],
   versions: [{ date: '2005-02-17', celex: '02004R0261-20050217' }, { date: '2027-10-23', celex: '02004R0261-20271023' }], ...plus });
 const loi = { relu: '2026-12-28' };
@@ -40,6 +40,10 @@ test('indemnités de vol', () => {
     const x = r.indemniteVol(km, h, ue);
     assert.deepEqual([x.somme, x.reductible], [somme, reductible], `${km} km, ${h} h`);
   }
+});
+
+test('indemnités de train', () => {
+  assert.deepEqual([59, 60, 119, 120].map(r.indemniteTrain), [0, 25, 25, 50]);
 });
 
 test('les titres officiels sont raccourcis', () => {
