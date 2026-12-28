@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une journée en Europe</title>
+<meta name="description" content="Du réveil au coucher, neuf lois européennes que tu touches sans y penser. Essaie-les, puis décide : garder, changer ou supprimer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #1c1440; --sun: #ffc83d; --coral: #ff7a59; --bar: 48px; --pad: clamp(18px, 5vw, 80px); --display: "Dela Gothic One", "Arial Black", sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--bar); }
+body { margin: 0; font: 400 1.125rem/1.5 "Albert Sans", system-ui, sans-serif; color: var(--ink); background: var(--ink); }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, .hour { font-family: var(--display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .2em; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+/* La barre du jour */
+.day { position: fixed; inset: 0 0 auto; height: var(--bar); background: var(--ink); color: #fff; z-index: 5; padding: 0 var(--pad); }
+.track { position: relative; height: 100%; }
+.track a { position: absolute; top: 0; height: 100%; transform: translateX(-50%); display: grid; place-items: center; min-width: 30px; text-decoration: none; font-size: .95rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.track a:hover { text-decoration: underline; }
+.star { position: absolute; bottom: -9px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--sun); left: 0; }
+
+/* Ouverture */
+.open { min-height: 100svh; background: #35246f; color: #fff; padding: calc(var(--bar) + 6vh) var(--pad) 0; display: flex; flex-direction: column; overflow: hidden; }
+h1 { font-size: clamp(2.3rem, 6vw, 5.75rem); max-width: 15ch; }
+.open p { max-width: 48ch; margin-top: 24px; font-size: 1.25rem; }
+.horizon { position: relative; margin: auto calc(var(--pad) * -1) 0; padding: 40px var(--pad) 0; }
+.horizon::before { content: ""; position: absolute; left: 50%; bottom: 0; width: min(74vw, 860px); aspect-ratio: 2; transform: translateX(-50%); border-radius: 999px 999px 0 0; background: var(--coral); }
+.parade { position: relative; list-style: none; display: grid; grid-template-columns: repeat(9, 1fr); gap: clamp(4px, 1.4vw, 24px); align-items: end; }
+.parade a { display: block; }
+.parade svg { display: block; width: 100%; transition: transform .2s; }
+.parade a:hover svg { transform: translateY(-10px); }
+
+/* Les scènes */
+.scene { min-height: 100svh; background: var(--sky); color: var(--text, var(--ink)); padding: calc(var(--bar) + 40px) var(--pad) 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: center; }
+.scene:nth-of-type(odd) .toy { order: 2; }
+.hour { font-size: 1.5rem; }
+h2 { font-size: clamp(1.9rem, 3.5vw, 3.4rem); margin: 6px 0 16px; }
+.words > p { max-width: 56ch; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; max-width: 620px; }
+.sides h3 { font-size: 1.125rem; }
+.vote { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 18px; }
+.vote button, .press { min-height: 48px; padding: 8px 20px; border: 3px solid currentColor; border-radius: 99px; background: none; font-weight: 700; }
+.vote button[aria-pressed="true"], .press { background: var(--text, var(--ink)); color: var(--sky); border-color: var(--text, var(--ink)); }
+.ask { font-weight: 700; }
+.law { font-size: 1rem; }
+
+/* L'objet à manipuler */
+.toy { display: grid; justify-items: center; gap: 16px; }
+.toy svg { width: min(100%, 54svh, 520px); }
+.panel { width: min(100%, 460px); display: grid; gap: 12px; justify-items: center; text-align: center; }
+.panel label { width: 100%; display: grid; gap: 4px; font-weight: 700; }
+.panel .tick { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 44px; }
+.panel input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--text, var(--ink)); }
+input[type="range"] { width: 100%; height: 32px; accent-color: var(--text, var(--ink)); margin: 0; }
+.say { font-size: 1.2rem; font-weight: 700; min-height: 3em; }
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.choices button { min-height: 44px; padding: 4px 14px; border: 2px solid currentColor; border-radius: 99px; background: none; }
+.choices button[aria-pressed="true"] { background: var(--text, var(--ink)); color: var(--sky); }
+
+svg text { font-family: var(--display); }
+svg .move { transition: transform .6s cubic-bezier(.3, 1.3, .5, 1), opacity .4s, fill .4s; transform-box: view-box; }
+.plug { transform: translateY(46px); }
+.on .plug { transform: none; }
+.screen { fill: #6a5b9c; }
+.on .screen { fill: #6fdc9f; }
+.charge { transform: scaleY(.12); transform-origin: 200px 236px; }
+.on .charge { transform: none; }
+.stream { transform: scaleY(0); transform-origin: 235px 180px; }
+.on .stream { transform: none; }
+.fill { transform: scaleY(0); transform-origin: 235px 378px; transition-duration: 1.6s !important; transition-timing-function: linear !important; }
+.on .fill { transform: none; }
+.on .notice { transform: translateY(150px); opacity: 0; }
+.cap { transform-origin: 232px 106px; }
+.on .cap { transform: rotate(128deg); }
+.on .lid { transform: translate(-6px, -44px) rotate(-9deg); transform-origin: 60px 160px; }
+
+/* Bilan */
+.end { background: #0c0a24; color: #fff; padding: 110px var(--pad) 80px; --sky: #0c0a24; --text: #fff; }
+.end h2 { max-width: 18ch; }
+.shelves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 48px 0 32px; align-items: end; }
+.shelf h3 { font-size: 1.35rem; }
+.shelf div { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; min-height: 130px; padding: 16px; background: #4a3590; border-bottom: 8px solid var(--c); }
+.shelf svg { width: 84px; display: block; }
+.shelf h3 { margin-top: 10px; }
+.foot { margin-top: 56px; max-width: 64ch; font-size: 1rem; color: #cfcaea; }
+
+@media (max-width: 860px) {
+  .scene { grid-template-columns: 1fr; padding-top: calc(var(--bar) + 28px); align-content: start; }
+  .scene .toy, .scene:nth-of-type(odd) .toy { order: 0; }
+  .toy svg { width: min(74%, 300px); }
+  .track a { font-size: 0; }
+  .track a::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+  .parade { grid-template-columns: repeat(5, 1fr); }
+  .shelves { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) { .sides { grid-template-columns: 1fr; gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, svg .move { transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="day" aria-label="Heures de la journée"><div class="track" id="track"><span class="star" id="star"></span></div></nav>
+
+<header class="open">
+  <h1>Avant minuit, tu auras croisé neuf lois européennes</h1>
+  <p>Suis une journée ordinaire, du réveil au coucher. À chaque étape, essaie la loi, puis décide si tu la gardes.</p>
+  <div class="horizon"><ul class="parade" id="parade"></ul></div>
+</header>
+<main id="scenes"></main>
+<footer class="end" id="bilan">
+  <h2 id="endTitle">Ta journée t’attend</h2>
+  <p id="endText"></p>
+  <div class="shelves" id="shelves"></div>
+  <button class="press" id="copy">Copier mon résultat</button>
+  <p class="foot">Les informations datent de décembre 2026. Les arguments pour et contre résument le débat et ne donnent pas l’avis du site. Tes choix restent dans ton navigateur. Ce site explique la loi simplement et ne remplace pas un conseil juridique.</p>
+</footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const eli = p => 'https://eur-lex.europa.eu/eli/' + p + '/oj';
+const svg = inner => `<svg viewBox="0 0 400 400" aria-hidden="true">${inner}</svg>`;
+
+/* ---------- dessins ---------- */
+const ART = {
+  phone: `<rect x="126" y="20" width="148" height="262" rx="28" fill="#1c1440"/><rect class="screen move" x="140" y="36" width="120" height="224" rx="16"/><rect class="charge move" x="160" y="116" width="80" height="120" rx="10" fill="#fff"/><g class="plug move"><rect x="184" y="276" width="32" height="30" fill="#c9c4e6"/><rect x="170" y="302" width="60" height="46" rx="12" fill="#fff"/><rect x="193" y="346" width="14" height="120" fill="#fff"/></g>`,
+  tap: `<rect x="40" y="86" width="200" height="54" fill="#1c1440"/><path d="M200 86h20a42 42 0 0 1 42 42v52h-54v-40z" fill="#1c1440"/><rect x="118" y="60" width="20" height="30" fill="#1c1440"/><rect x="78" y="38" width="100" height="26" rx="13" fill="#ff7a59"/><rect class="stream move" x="223" y="180" width="24" height="196" fill="#2f7fe0"/><path class="fill move" d="M169 270H301L288 378H182z" fill="#2f7fe0"/><path d="M160 220H310L294 388H176z" fill="#fff" opacity=".5"/>`,
+  egg: `<path d="M200 24C284 24 336 160 336 240A136 136 0 0 1 64 240C64 160 116 24 200 24Z" fill="#fff6ea"/><path d="M200 376A136 136 0 0 0 336 240C336 214 331 186 322 158C330 270 260 340 130 356A135 135 0 0 0 200 376Z" fill="#f0d3b4"/><text x="200" y="236" text-anchor="middle" font-size="31" fill="#cf2f2f" transform="rotate(-7 200 230)"><tspan class="digit" font-size="56">0</tspan> FR ABC</text>`,
+  cookie: `<rect x="30" y="50" width="340" height="300" rx="22" fill="#fff"/><path d="M30 72a22 22 0 0 1 22-22h296a22 22 0 0 1 22 22v24H30z" fill="#1c1440"/><circle cx="60" cy="73" r="8" fill="#ff7a59"/><circle cx="86" cy="73" r="8" fill="#ffc83d"/><rect x="60" y="124" width="190" height="24" rx="6" fill="#1c1440"/><path d="M60 170h280M60 200h280M60 230h240M60 260h270M60 290h200" stroke="#c9c4e6" stroke-width="12"/><g class="notice move"><rect x="50" y="158" width="300" height="174" rx="16" fill="#ff7a59"/><circle cx="116" cy="250" r="46" fill="#d9964e"/><circle cx="152" cy="218" r="20" fill="#ff7a59"/><circle cx="100" cy="236" r="8" fill="#5a3218"/><circle cx="124" cy="262" r="8" fill="#5a3218"/><circle cx="98" cy="270" r="7" fill="#5a3218"/><rect x="190" y="206" width="136" height="36" rx="18" fill="#1c1440"/><rect x="190" y="256" width="136" height="36" rx="18" fill="#fff"/></g>`,
+  bottle: `<path d="M172 112h56v18c0 30 36 36 36 84v142a30 30 0 0 1-30 30h-68a30 30 0 0 1-30-30V214c0-48 36-54 36-84z" fill="#f2fbff"/><rect x="136" y="236" width="128" height="78" fill="#ff7a59"/><circle cx="200" cy="275" r="22" fill="#ffc83d"/><rect x="168" y="104" width="64" height="12" fill="#2342b8"/><g class="cap move"><rect x="166" y="60" width="68" height="42" rx="7" fill="#2342b8"/><rect x="226" y="94" width="8" height="16" fill="#2342b8"/></g>`,
+  plane: `<ellipse cx="110" cy="330" rx="90" ry="24" fill="#fff" opacity=".6"/><ellipse cx="310" cy="80" rx="64" ry="18" fill="#fff" opacity=".6"/><path d="M52 196L26 96H76L136 182Z" fill="#ff7a59"/><path d="M36 204C46 168 90 160 150 160H300C346 160 380 184 380 204C380 226 340 236 300 236H100C60 236 32 228 36 204Z" fill="#fff"/><path d="M190 206L116 322H168L272 206Z" fill="#1c1440"/><path d="M318 176h26c10 4 18 10 24 18h-50z" fill="#1c1440"/><g fill="#1c1440"><circle cx="150" cy="188" r="7"/><circle cx="180" cy="188" r="7"/><circle cx="210" cy="188" r="7"/><circle cx="240" cy="188" r="7"/><circle cx="270" cy="188" r="7"/></g>`,
+  parcel: `<rect x="70" y="150" width="260" height="210" fill="#8a4f22"/><path d="M130 190l40-54h60l40 54v60H130z" fill="#fff"/><rect x="70" y="196" width="260" height="164" fill="#d99a57"/><rect x="180" y="196" width="40" height="164" fill="#f6dcae"/><g class="lid move"><rect x="56" y="140" width="288" height="60" fill="#c27f3d"/><rect x="180" y="140" width="40" height="60" fill="#f6dcae"/></g>`,
+  sim: `<path d="M100 60a20 20 0 0 1 20-20h120l70 70v230a20 20 0 0 1-20 20H120a20 20 0 0 1-20-20z" fill="#ffc83d"/><rect x="136" y="190" width="138" height="130" rx="18" fill="#1c1440"/><path d="M136 234h42v42h-42M274 234h-42v42h42M205 190v44M205 276v44" fill="none" stroke="#ffc83d" stroke-width="7"/><text class="price" x="126" y="150" font-size="60" fill="#1c1440">+0 €</text>`,
+  night: `<circle cx="200" cy="200" r="180" fill="#f6ebc6"/><path class="rest" fill="#7b62e0"/><circle cx="200" cy="200" r="60" fill="#f6ebc6"/><g fill="#1c1440" font-size="28" text-anchor="middle"><text x="200" y="60">0</text><text x="352" y="210">6</text><text x="200" y="364">12</text><text x="50" y="210">18</text></g><circle cx="200" cy="200" r="14" fill="#1c1440"/>`,
+};
+
+/* ---------- les neuf étapes ---------- */
+const press = (off, on, sayOff, sayOn) => (toy, panel) => {
+  panel.innerHTML = `<button class="press">${off}</button><p class="say" aria-live="polite">${sayOff}</p>`;
+  let is = false;
+  $('button', panel).onclick = e => { is = !is; toy.classList.toggle('on', is); e.target.textContent = is ? on : off; $('.say', panel).textContent = is ? sayOn : sayOff; };
+};
+const pick = (options, show, label) => (toy, panel) => {
+  panel.innerHTML = `<div class="choices" role="group" aria-label="${label}">${options.map(o => `<button>${o}</button>`).join('')}</div><p class="say" aria-live="polite"></p>`;
+  const all = [...panel.querySelectorAll('button')];
+  const go = i => { all.forEach((b, j) => b.setAttribute('aria-pressed', i === j)); $('.say', panel).textContent = show(i, toy); };
+  all.forEach((b, i) => b.onclick = () => go(i)); go(0);
+};
+const h = n => `${n} h`;
+
+const DAY = [
+  { id: 'chargeur', at: '7 h 00', name: 'Le chargeur unique', art: 'phone', sky: '#ffb59e', title: 'Un seul câble pour tout recharger',
+    text: 'Les téléphones, tablettes et appareils photo neufs se rechargent en USB-C depuis fin 2024. Les ordinateurs portables ont suivi le 28 avril 2026.',
+    pro: 'Un câble suffit pour toute la maison, et on jette moins de chargeurs.', con: 'Figer une prise dans la loi peut freiner l’arrivée d’une meilleure.',
+    law: 'Directive 2022/2380', url: eli('dir/2022/2380'),
+    play: press('Brancher', 'Débrancher', 'Le câble de ton voisin marche aussi.', 'Ça charge, quelle que soit la marque.') },
+  { id: 'robinet', at: '7 h 20', name: 'L’eau du robinet', art: 'tap', sky: '#b5e5dc', title: 'Le plomb a une limite dans ton verre',
+    text: 'L’eau potable doit respecter des seuils partout dans l’Union. Pour le plomb, c’est 10 microgrammes par litre, puis 5 au plus tard en janvier 2036. Les PFAS, ces polluants dits éternels, sont limités aussi.',
+    pro: 'Personne ne peut tester son eau chaque matin, la règle le fait pour tous.', con: 'Changer les tuyaux et traiter l’eau coûte cher, et cela se retrouve sur la facture.',
+    law: 'Directive 2020/2184', url: eli('dir/2020/2184'),
+    play: press('Ouvrir le robinet', 'Fermer le robinet', 'Sers-toi un verre.', 'Au plus 0,1 microgramme par litre pour la somme de 20 PFAS.') },
+  { id: 'oeuf', at: '7 h 40', name: 'Le code sur l’œuf', art: 'egg', sky: '#ffcf4a', title: 'Ton œuf dit comment vivait la poule',
+    text: 'Le premier chiffre tamponné sur la coquille indique le mode d’élevage. Les lettres donnent le pays, et la suite permet de retrouver l’élevage.',
+    pro: 'Un seul chiffre permet de choisir en connaissance de cause.', con: 'Le code ne te dit rien sur les œufs déjà cuisinés dans un gâteau ou un plat.',
+    law: 'Règlement délégué 2023/2465', url: eli('reg_del/2023/2465'),
+    play: pick(['0', '1', '2', '3'], (i, toy) => { $('.digit', toy).textContent = i; return ['0 : élevage biologique, avec accès au plein air.', '1 : poules élevées en plein air.', '2 : poules élevées au sol, dans un bâtiment.', '3 : poules élevées en cages aménagées.'][i]; }, 'Chiffre sur l’œuf') },
+  { id: 'cookies', at: '9 h 30', name: 'La bannière de cookies', art: 'cookie', sky: '#cdd6ff', title: 'Un site doit te demander avant de te pister',
+    text: 'Sans ton accord, un site ne peut pas déposer de traceur qui n’est pas indispensable à son fonctionnement. D’où la fameuse bannière. Une réforme est en discussion pour simplifier ces règles.',
+    pro: 'Ta navigation t’appartient, et refuser est un droit.', con: 'À force de bannières, on clique sans lire et l’accord ne veut plus dire grand-chose.',
+    law: 'Directive 2002/58, article 5', url: eli('dir/2002/58'),
+    play: press('Tout refuser', 'Changer de site', 'Encore une bannière.', 'Le site doit marcher quand même. Jusqu’au prochain.') },
+  { id: 'bouchon', at: '12 h 30', name: 'Le bouchon attaché', art: 'bottle', sky: '#7fd0f5', title: 'Le bouchon reste avec la bouteille',
+    text: 'Depuis le 3 juillet 2024, les bouchons en plastique doivent rester attachés aux bouteilles et briques de 3 litres ou moins.',
+    pro: 'Les bouchons font partie des déchets plastiques les plus retrouvés sur les plages.', con: 'Les usines ont dû adapter leurs lignes, pour un effet que des experts jugent faible.',
+    law: 'Directive 2019/904, article 6', url: eli('dir/2019/904'),
+    play: press('Ouvrir la bouteille', 'Refermer la bouteille', 'Essaie de perdre le bouchon.', 'Raté : il pend, mais il reste là.') },
+  { id: 'avion', at: '14 h 00', name: 'L’avion en retard', art: 'plane', sky: '#5db1ee', title: 'Trois heures de retard peuvent te rapporter 600 €',
+    text: 'Si tu arrives plus de trois heures après l’heure prévue et que la compagnie est responsable, elle te doit une indemnité. Une réforme adoptée en 2026 garde ces montants et s’appliquera le 23 octobre 2027.',
+    pro: 'Une compagnie a tout intérêt à partir à l’heure.', con: 'Les compagnies répercutent ce coût sur le prix de tous les billets.',
+    law: 'Règlement 261/2004', url: eli('reg/2004/261'), more: ['Réforme 2026/2202', eli('reg/2026/2202')],
+    play(toy, panel) {
+      panel.innerHTML = `<label><span>Distance : <output class="km"></output></span><input class="d" type="range" min="300" max="9000" step="100" value="1200"></label><label><span>Retard à l’arrivée : <output class="hr"></output></span><input class="r" type="range" min="1" max="8" step="0.5" value="3.5"></label><label class="tick"><input class="eu" type="checkbox" checked> Vol entre deux pays de l’Union</label><p class="say" aria-live="polite"></p>`;
+      const go = () => {
+        const d = +$('.d', panel).value, r = +$('.r', panel).value, eu = $('.eu', panel).checked;
+        $('.km', panel).textContent = d.toLocaleString('fr-FR') + ' km';
+        $('.hr', panel).textContent = Math.floor(r) + ' h' + (r % 1 ? ' 30' : '');
+        let sum = d <= 1500 ? 250 : (eu || d <= 3500) ? 400 : 600;
+        const half = sum === 600 && r <= 4;
+        $('.say', panel).textContent = r <= 3 ? 'Pas d’indemnité en dessous de trois heures, mais une aide sur place selon l’attente.' : half ? 'La compagnie te doit 600 €, qu’elle peut réduire à 300 € jusqu’à quatre heures de retard.' : `La compagnie te doit ${sum} €.`;
+      };
+      panel.oninput = go; go();
+    } },
+  { id: 'colis', at: '18 h 30', name: 'Le colis à renvoyer', art: 'parcel', sky: '#ff9b52', title: 'Quatorze jours pour changer d’avis',
+    text: 'Un achat en ligne peut être annulé sans donner de raison, sauf quelques exceptions comme le sur-mesure. Depuis le 19 juin 2026, les sites doivent proposer une fonction de rétractation facile à trouver.',
+    pro: 'En ligne, on ne peut ni toucher ni essayer avant de payer.', con: 'Les retours coûtent cher aux petits vendeurs et multiplient les trajets.',
+    law: 'Directive 2011/83, article 9', url: eli('dir/2011/83'), more: ['Directive 2023/2673', eli('dir/2023/2673')],
+    play(toy, panel) {
+      panel.innerHTML = `<label><span>Colis reçu depuis <output></output></span><input type="range" min="1" max="21" value="5"></label><p class="say" aria-live="polite"></p>`;
+      const go = () => { const j = +$('input', panel).value, ok = j <= 14; $('output', panel).textContent = j + (j > 1 ? ' jours' : ' jour'); toy.classList.toggle('on', ok); $('.say', panel).textContent = ok ? (j === 14 ? 'Dernier jour pour te rétracter.' : `Tu as encore ${14 - j} jour${14 - j > 1 ? 's' : ''} pour te rétracter.`) : 'Trop tard, sauf si le vendeur offre un délai plus long ou si le produit a un défaut.'; };
+      panel.oninput = go; go();
+    } },
+  { id: 'itinerance', at: '20 h 00', name: 'Le téléphone à l’étranger', art: 'sim', sky: '#5a3391', text1: '#fff', title: 'Ton forfait passe la frontière avec toi',
+    text: 'Appels, messages et internet au prix de chez toi dans toute l’Union, dans la limite d’un usage raisonnable. La règle court jusqu’en 2032.',
+    pro: 'Voyager ou travailler à côté ne fait plus exploser la facture.', con: 'Ceux qui ne voyagent jamais peuvent payer un peu pour ceux qui voyagent.',
+    law: 'Règlement 2022/612', url: eli('reg/2022/612'),
+    play: pick(['Espagne', 'Islande', 'Ukraine', 'Suisse', 'Royaume-Uni'], (i, toy) => { $('.price', toy).textContent = i < 3 ? '+0 €' : '+ ? €'; return ['Dans l’Union : aucun supplément.', 'Hors de l’Union, mais dans l’Espace économique européen : aucun supplément.', 'Incluse depuis le 1er janvier 2026 : aucun supplément.', 'Non couverte : tout dépend de ton opérateur.', 'Plus couvert depuis le Brexit : tout dépend de ton opérateur.'][i]; }, 'Pays visité') },
+  { id: 'repos', at: '23 h 00', name: 'Le repos de nuit', art: 'night', sky: '#17123d', text1: '#fff', title: 'Onze heures sans travailler, chaque jour',
+    text: 'Entre deux journées, un salarié a droit à onze heures de repos d’affilée. S’y ajoutent 48 heures de travail par semaine au maximum en moyenne et quatre semaines de congés payés. Certains métiers ont des dérogations.',
+    pro: 'La fatigue cause des accidents, et un salarié seul peut difficilement dire non.', con: 'La règle gêne ceux qui voudraient organiser leurs heures autrement.',
+    law: 'Directive 2003/88', url: eli('dir/2003/88'),
+    play(toy, panel) {
+      panel.innerHTML = `<label><span>Tu finis à <output></output></span><input type="range" min="17" max="26" value="22"></label><p class="say" aria-live="polite"></p>`;
+      const go = () => { const f = +$('input', panel).value; $('output', panel).textContent = h(f % 24); rest(toy, f); $('.say', panel).textContent = `Tu ne reprends pas avant ${h((f + 11) % 24)}.`; };
+      panel.oninput = go; go();
+    } },
+];
+function rest(root, from) {
+  const p = a => { const t = a / 24 * 2 * Math.PI; return `${200 + 122 * Math.sin(t)} ${200 - 122 * Math.cos(t)}`; };
+  $('.rest', root).setAttribute('d', `M200 200L${p(from)}A122 122 0 0 1 ${p(from + 11)}Z`);
+}
+const icon = s => { const d = document.createElement('div'); d.innerHTML = svg(ART[s.art]); if (s.art === 'night') rest(d, 22); return d.innerHTML; };
+
+/* ---------- choix ---------- */
+const KINDS = { garder: ['Je garde', '#6fdc9f'], changer: ['Je change', '#ffc83d'], supprimer: ['Je supprime', '#ff7a59'] };
+let votes = {};
+try { votes = JSON.parse(localStorage.getItem('journee-votes')) || {}; } catch {}
+for (const k in votes) if (!KINDS[votes[k]] || !DAY.some(s => s.id === k)) delete votes[k];
+
+DAY.forEach((s, i) => {
+  const el = document.createElement('section');
+  el.className = 'scene'; el.id = s.id; el.style.setProperty('--sky', s.sky);
+  if (s.text1) el.style.setProperty('--text', s.text1);
+  el.innerHTML = `<div class="words"><p class="hour">${s.at}</p><h2>${s.title}</h2><p>${s.text}</p>
+    <div class="sides"><div><h3>Pour</h3><p>${s.pro}</p></div><div><h3>Contre</h3><p>${s.con}</p></div></div>
+    <p class="ask" id="q-${s.id}">Et toi, tu en fais quoi ?</p>
+    <div class="vote" role="group" aria-labelledby="q-${s.id}">${Object.entries(KINDS).map(([k, [t]]) => `<button data-k="${k}">${t}</button>`).join('')}</div>
+    <p class="law">Lire le texte : <a href="${s.url}" target="_blank" rel="noopener">${s.law}</a>${s.more ? ` et <a href="${s.more[1]}" target="_blank" rel="noopener">${s.more[0]}</a>` : ''}</p></div>
+    <div class="toy">${svg(ART[s.art])}<div class="panel"></div></div>`;
+  $('#scenes').append(el);
+  s.play($('.toy', el), $('.panel', el));
+  $('.vote', el).onclick = e => {
+    const k = e.target.dataset.k; if (!k) return;
+    if (votes[s.id] === k) delete votes[s.id]; else votes[s.id] = k;
+    try { localStorage.setItem('journee-votes', JSON.stringify(votes)); } catch {}
+    sync();
+  };
+  $('#parade').insertAdjacentHTML('beforeend', `<li><a href="#${s.id}" aria-label="${s.at}, ${s.name}">${icon(s)}</a></li>`);
+  $('#track').insertAdjacentHTML('beforeend', `<a href="#${s.id}" style="left:${(i + 1) * 10}%" aria-label="${s.at}, ${s.name}">${s.at}</a>`);
+});
+
+function sync() {
+  for (const s of DAY) for (const b of document.querySelectorAll(`#${s.id} .vote button`)) b.setAttribute('aria-pressed', votes[s.id] === b.dataset.k);
+  const n = Object.keys(votes).length, kept = Object.values(votes).filter(v => v === 'garder').length;
+  $('#endTitle').textContent = !n ? 'Ta journée t’attend' : n < 9 ? `Encore ${9 - n} loi${9 - n > 1 ? 's' : ''} à trancher` : kept === 9 ? 'Tu gardes toute ta journée' : kept === 0 ? 'Tu ne gardes rien tel quel' : `Tu gardes ${kept} loi${kept > 1 ? 's' : ''} sur 9`;
+  $('#endText').textContent = n ? 'Voici l’Europe que tu as choisie, objet par objet.' : 'Remonte la page et décide du sort de chaque loi. Tes choix se rangeront ici.';
+  $('#copy').hidden = !n;
+  $('#shelves').innerHTML = Object.entries(KINDS).map(([k, [t, c]]) => {
+    const mine = DAY.filter(s => votes[s.id] === k);
+    return `<section class="shelf" style="--c:${c}"><div>${mine.map(s => `<a href="#${s.id}" aria-label="${s.name}" title="${s.name}">${icon(s)}</a>`).join('')}</div><h3>${t} (${mine.length})</h3></section>`;
+  }).join('');
+}
+sync();
+
+$('#copy').onclick = async e => {
+  const lines = Object.entries(KINDS).map(([k, [t]]) => [t, DAY.filter(s => votes[s.id] === k).map(s => s.name)]).filter(([, l]) => l.length).map(([t, l]) => `${t} : ${l.join(', ')}`);
+  try { await navigator.clipboard.writeText('Ma journée en Europe\n' + lines.join('\n')); e.target.textContent = 'Résultat copié'; }
+  catch { e.target.textContent = 'Copie bloquée par le navigateur'; }
+  setTimeout(() => e.target.textContent = 'Copier mon résultat', 2500);
+};
+
+/* ---------- le soleil suit la page ---------- */
+const stops = [$('.open'), ...document.querySelectorAll('.scene'), $('#bilan')];
+function sun() {
+  const y = scrollY; let i = 0;
+  while (i < stops.length - 2 && stops[i + 1].offsetTop <= y + 50) i++;
+  const a = stops[i].offsetTop, b = stops[i + 1].offsetTop;
+  const pos = Math.min(10, i + Math.max(0, Math.min(1, (y - a) / (b - a))));
+  $('#star').style.left = pos * 10 + '%';
+  $('#star').style.background = pos >= 7.5 ? '#f6ebc6' : '#ffc83d';
+}
+addEventListener('scroll', sun, { passive: true }); addEventListener('resize', sun); sun();
+</script>
+</body>
+</html>
