@@ -1,7 +1,7 @@
 /* FICHIER AUTOMATIQUE, réécrit par scripts/catalogue.mjs. Ne pas modifier à la main. */
 const CATALOGUE = {
 majLe: "2026-12-28", total: 34502,
-annees: {"1953":2,"1958":3,"1959":2,"1960":3,"1961":3,"1962":5,"1963":11,"1964":15,"1965":5,"1966":10,"1967":3,"1968":21,"1969":21,"1970":19,"1971":30,"1972":52,"1973":38,"1974":32,"1975":77,"1976":96,"1977":95,"1978":92,"1979":92,"1980":166,"1981":181,"1982":286,"1983":183,"1984":146,"1985":157,"1986":89,"1987":133,"1988":131,"1989":184,"1990":161,"1991":249,"1992":243,"1993":242,"1994":467,"1995":227,"1996":324,"1997":371,"1998":387,"1999":484,"2000":339,"2001":389,"2002":431,"2003":592,"2004":582,"2005":600,"2006":716,"2007":678,"2008":756,"2009":811,"2010":817,"2011":959,"2012":907,"2013":1112,"2014":1312,"2015":1218,"2016":1170,"2017":1282,"2018":1132,"2019":1276,"2020":1260,"2021":1494,"2022":1688,"2023":1669,"2024":1789,"2025":1958,"2026":2027},
+annees: {"1953":2,"1958":3,"1959":2,"1960":3,"1961":3,"1962":5,"1963":11,"1964":15,"1965":5,"1966":10,"1967":3,"1968":21,"1969":21,"1970":19,"1971":30,"1972":52,"1973":38,"1974":32,"1975":77,"1976":96,"1977":95,"1978":92,"1979":92,"1980":166,"1981":181,"1982":286,"1983":183,"1984":146,"1985":157,"1986":89,"1987":133,"1988":131,"1989":184,"1990":161,"1991":249,"1992":243,"1993":242,"1994":467,"1995":227,"1996":324,"1997":371,"1998":387,"1999":484,"2000":339,"2001":389,"2002":431,"2003":592,"2004":582,"2005":600,"2006":716,"2007":678,"2008":756,"2009":811,"2010":817,"2011":959,"2012":907,"2013":1112,"2014":1312,"2015":1218,"2016":1170,"2017":1282,"2018":1132,"2019":1276,"2020":1260,"2021":1493,"2022":1689,"2023":1669,"2024":1789,"2025":1958,"2026":2027},
 resumes: [
 ["0102_4","Le collège des commissaires","01",["32013D0272"]],
 ["01020302_1","Banque centrale européenne — Règlement intérieur","01",["32004D0002"]],
@@ -747,6 +747,7 @@ resumes: [
 ["4604122","Gouvernance européenne des données","13",["32022R0868"]],
 ["4604126","e-CODEX — Système informatisé pour l’échange électronique transfrontière de données dans le domaine de la coopération judiciaire en matière civile et pénale","19",["32022R0850"]],
 ["4607145","Participation des Féroé aux programmes de l’Union européenne","11",["32022D0886"]],
+["4607146","Évaluation et contrôle de Schengen","19",["32022R0922"]],
 ["4608672","Infrastructures du marché basées sur la technologie des registres distribués","06",["32022R0858"]],
 ["4608678","Utilisation d’informations financières pour prévenir, détecter, enquêter et poursuivre des infractions pénales","19",["32019L1153"]],
 ["4608991","Critères de durabilité et de réduction des émissions de gaz à effet de serre et critères relatifs au faible risque de changement indirect dans l’affectation des sols","12",["32022R0996"]],
@@ -883,6 +884,7 @@ resumes: [
 ["4741699","Facilité pour l’Ukraine (2024-2027)","11",["32024R0792"]],
 ["4743091","Performance énergétique des bâtiments","12",["32024L1275"]],
 ["4743093","Règlement européen sur la liberté des médias","06",["32024R1083"]],
+["4745601","Plateforme «Technologies stratégiques pour l’Europe» (STEP)","01",["32024R0795"]],
 ["4749930","Règlement sur les infrastructures gigabit (GIA)","13",["32024R1309"]],
 ["4749934","Année européenne des compétences","16",["32023D0936"]],
 ["4751705","Un approvisionnement sûr et durable en matières premières critiques","13",["32024R1252"]],
@@ -989,6 +991,7 @@ resumes: [
 ["5502762","Accord intérimaire sur le commerce entre l’UE et le Chili","11",["32023D2761","32024D3016"]],
 ["5515143","Accord sur le commerce numérique entre l’UE et Singapour","11",["32025D0798","32026D0125"]],
 ["5515595","Assistance macrofinancière à l’Égypte","11",["32024D1144","32025D1267"]],
+["5523945","Droits électoraux des citoyens de l’UE aux élections municipales","01",["32026L1194"]],
 ["5529808","«Agir pour la sécurité de l’Europe» («instrument SAFE»)","18",["32025R1106"]],
 ["5530916","Mise en œuvre du contrôle de sécurité des matières nucléaires","12",["32025R0974"]],
 ["5561717","Octroi de licences obligatoires pour la gestion de crise de l’UE","11",["32025R2645"]],
@@ -1009,6 +1012,7 @@ resumes: [
 ["5836775","Actions à votes multiples destinées à être négociées sur des systèmes multilatéraux de négociation","06",["32024L2810"]],
 ["5841451","Participation de la Corée du Sud aux programmes de l’UE","11",["32025D1531"]],
 ["5877663","Collecte et transfert d’informations préalables sur les passagers","19",["32025R0012","32025R0013"]],
+["5956807","Participation de la Suisse aux programmes de l’UE","11",["32025D2209","32025D2478"]],
 ["ag0008","Données sur la durabilité des exploitations agricoles","03",["32009R1217"]],
 ["ai0014","Conseil européen: Règlement intérieur","01",["32009D0882"]],
 ["ai0043","Modalités de contrôle de l’exercice des compétences d’exécution par la Commission européenne","01",["32011R0182"]],

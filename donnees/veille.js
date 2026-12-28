@@ -4,9 +4,19 @@ const VEILLE = {
   "verifieLe": "2026-12-28",
   "nouveautes": [
     {
+      "celex": "32026R2859",
+      "date": "2026-12-18",
+      "titre": "Règlement (UE) 2026/2859 du Parlement européen et du Conseil du 18 décembre 2026 suspendant l’application des règles relatives à la désignation d’un mandataire pour le régime de responsabilité élargie des producteurs en ce qui concerne les emballages et les déchets d’emballage au titre du règlement (UE) 2025/40 (Texte présentant de l'intérêt pour l'EEE)"
+    },
+    {
       "celex": "32026R2825",
       "date": "2026-12-16",
       "titre": "Règlement (UE) 2026/2825 du Parlement européen et du Conseil du 16 décembre 2026 modifiant le règlement (UE) 2024/1787 concernant la réduction des émissions de méthane dans le secteur de l’énergie en ce qui concerne le report de certaines obligations (Texte présentant de l'intérêt pour l'EEE)"
+    },
+    {
+      "celex": "32026R2817",
+      "date": "2026-12-16",
+      "titre": "Règlement (UE) 2026/2817 du Parlement européen et du Conseil du 16 décembre 2026 modifiant le règlement (UE) 2019/1753 en ce qui concerne les modifications du règlement d’exécution commun à l’arrangement de Lisbonne concernant la protection des appellations d’origine et leur enregistrement international et à l’acte de Genève de l’arrangement de Lisbonne sur les appellations d’origine et les indications géographiques"
     },
     {
       "celex": "32026L2824",
@@ -17,16 +27,6 @@ const VEILLE = {
       "celex": "32026R2704",
       "date": "2026-11-25",
       "titre": "Règlement (UE) 2026/2704 du Parlement européen et du Conseil du 25 novembre 2026 modifiant les règlements (CE) n° 261/2004, (CE) n° 1107/2006, (UE) n° 1177/2010, (UE) n° 181/2011 et (UE) 2021/782 en ce qui concerne le contrôle de l’application des droits des passagers dans l’Union (Texte présentant de l'intérêt pour l'EEE)"
-    },
-    {
-      "celex": "32026R2699",
-      "date": "2026-11-25",
-      "titre": "Règlement (UE) 2026/2699 du Parlement européen et du Conseil du 25 novembre 2026 relatif à la compétence, la loi applicable, la reconnaissance et l’exécution des mesures et la coopération en matière de protection des adultes"
-    },
-    {
-      "celex": "32026R2697",
-      "date": "2026-11-25",
-      "titre": "Règlement (UE) 2026/2697 du Parlement européen et du Conseil du 25 novembre 2026 concernant une interface publique, connectée au système d’information du marché intérieur, pour la déclaration de détachement des travailleurs et modifiant le règlement (UE) n° 1024/2012"
     }
   ],
   "lois": {
@@ -1303,6 +1303,10 @@ const VEILLE = {
         {
           "date": "2026-08-13",
           "celex": "02023R1542-20260813"
+        },
+        {
+          "date": "2026-11-11",
+          "celex": "02023R1542-20261111"
         }
       ],
       "modifiePar": [
