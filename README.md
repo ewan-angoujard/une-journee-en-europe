@@ -68,4 +68,6 @@ Une erreur, une idée ? [Ouvre un signalement](https://github.com/ewan-angoujard
 
 Les données viennent de l’[Office des publications de l’Union européenne](https://op.europa.eu/), et chaque étape renvoie au texte sur [EUR-Lex](https://eur-lex.europa.eu/). Ce site simplifie la loi et ne remplace pas un conseil juridique. Il n’est pas un site officiel de l’Union européenne.
 
-Le projet n’a pas encore de licence : tu peux lire le code, mais demande avant de le réutiliser.
+## Licence
+
+Le projet est sous [licence MIT](LICENSE) : tu peux l’utiliser, le modifier et le partager, à condition de garder la mention de l’auteur et le texte de la licence.
